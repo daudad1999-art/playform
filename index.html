@@ -280,7 +280,7 @@ footer p{color:var(--mut);margin:8px 0 0;font-size:14px}
 .mq{overflow:hidden;padding:34px 0;border-block:1px solid var(--line);margin-top:80px}.mqt{display:flex;align-items:center;gap:44px;white-space:nowrap;width:max-content;will-change:transform}
 .mqt span{font:900 clamp(56px,9vw,140px) Archivo;font-stretch:125%;color:transparent;-webkit-text-stroke:1.5px #3d4347;line-height:1}.mqt span.f{color:var(--ac);-webkit-text-stroke:0}.mqt i{font-style:normal;color:var(--ac);font-size:34px}
 #cur{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--ac);pointer-events:none;z-index:120;display:grid;place-items:center;transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s;mix-blend-mode:difference}
-#cur span{font:900 12px Archivo;letter-spacing:.08em;color:#050607;opacity:0;transition:opacity .2s}#cur.big{width:40px;height:40px;background:transparent;border:1.5px solid rgba(255,255,255,.85);mix-blend-mode:normal}#cur.big span{display:none}
+#cur span{font:900 12px Archivo;letter-spacing:.08em;color:#050607;opacity:0;transition:opacity .2s}#cur.cb{width:40px;height:40px;background:transparent;border:1.5px solid rgba(255,255,255,.85);mix-blend-mode:normal}#cur.cb span{display:none}
 #cur.ln{width:38px;height:38px;background:transparent;border:1.5px solid var(--ac);mix-blend-mode:normal}
 #ql{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,0);transition:background .5s;overflow:hidden;touch-action:pan-y}#ql[hidden]{display:none}#ql.vis{background:#000}
 .qm{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;background:#000}.qm img,.qm canvas{width:100%;height:100%;object-fit:cover;display:block}
@@ -778,7 +778,7 @@ let mqX=0,lastY=scrollY;
 function fx(){const y=scrollY,v=y-lastY;lastY=y;if(!RM){document.querySelectorAll('[data-px]').forEach(el=>{el.style.translate=`0 ${(y*+el.dataset.px).toFixed(1)}px`});
  mqX-=1.1+Math.min(40,Math.abs(v))*.5;document.querySelectorAll('.mqt').forEach(m=>{const w=m.scrollWidth/2;if(w&&-mqX>w)mqX+=w;m.style.transform=`translateX(${mqX}px)`})}requestAnimationFrame(fx)}requestAnimationFrame(fx);
 if(matchMedia('(pointer:fine)').matches&&!RM){const cu=document.createElement('div');cu.id='cur';cu.innerHTML='<span></span>';document.body.append(cu);document.documentElement.classList.add('hascur');let x=-100,y=-100,cx=x,cy=y;
- addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;const tg=e.target.closest?.('.card:not(.lc) .cv,.lc,.thumbs button,.cat,.side a');cu.classList.toggle('big',!!tg);cu.firstChild.textContent=tg?(tg.closest('.card:not(.lc)')?'PREVIEW':tg.closest('.lc')?'EN VIVO':'VER'):'';cu.classList.toggle('ln',!tg&&!!e.target.closest?.('a,button,input,select'))});
+ addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;const tg=e.target.closest?.('.card:not(.lc) .cv,.lc,.thumbs button,.cat,.side a');cu.classList.toggle('cb',!!tg);cu.firstChild.textContent=tg?(tg.closest('.card:not(.lc)')?'PREVIEW':tg.closest('.lc')?'EN VIVO':'VER'):'';cu.classList.toggle('ln',!tg&&!!e.target.closest?.('a,button,input,select'))});
  const f=()=>{cx+=(x-cx)*.22;cy+=(y-cy)*.22;cu.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;requestAnimationFrame(f)};f()}
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||RM)return;const b=e.target.closest?.('.btn.pri,.pb,.arrs button,.qn');document.querySelectorAll('.mag').forEach(o=>{if(o!==b){o.style.translate='';o.classList.remove('mag')}});if(b){const r=b.getBoundingClientRect();b.classList.add('mag');b.style.translate=`${(((e.clientX-r.left)/r.width-.5)*12).toFixed(1)}px ${(((e.clientY-r.top)/r.height-.5)*10).toFixed(1)}px`}});
 let drg=null;document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;const r=e.target.closest('.row');if(r)drg={r,x:e.clientX,sl:r.scrollLeft,m:false}});
@@ -788,7 +788,7 @@ addEventListener('pointerup',()=>{if(!drg)return;const d=drg;drg=null;setTimeout
 /* Quick Look: vista previa de cine */
 const QL=document.getElementById('ql'),QW=QL.querySelector('.qw');let qlList=[],qlI=0,qlFrom=null;
 function qlOpen(id,fromEl){const cont=fromEl&&fromEl.closest('.row,.grid,.mg');qlList=cont?[...cont.querySelectorAll('.card:not(.lc)')].map(c=>c.dataset.id):G.map(g=>g.id);qlI=Math.max(0,qlList.indexOf(id));qlFrom=fromEl;
- document.querySelectorAll('.card.on').forEach(o=>act(o,false));document.getElementById('cur')?.classList.remove('big');QL.hidden=false;document.body.style.overflow='hidden';lenis?.stop();requestAnimationFrame(()=>QL.classList.add('vis'));qlFill(0)}
+ document.querySelectorAll('.card.on').forEach(o=>act(o,false));document.getElementById('cur')?.classList.remove('cb');QL.hidden=false;document.body.style.overflow='hidden';lenis?.stop();requestAnimationFrame(()=>QL.classList.add('vis'));qlFill(0)}
 function qlFill(dir){const g=GM[qlList[qlI]],u=U[g.u],c=C[g.c];QL.style.setProperty('--uac',u.ac);
  const m=document.createElement('div');m.className='qm';m.innerHTML=g.img?`<img class="kb" src="${src(g.id)}" alt="">`:`<canvas data-art="g" data-g="${g.id}" data-live></canvas>`;
  const old=[...QL.querySelectorAll('.qm')];QL.insertBefore(m,QL.querySelector('.qsh'));

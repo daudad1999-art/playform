@@ -23,7 +23,7 @@ Plataforma de arte interactivo jugable: juegos creados con IA, organizados en un
 
 ## Pendiente
 - Sustituir las portadas recortadas por las 12 generadas en Higgsfield (Retro Rally y el zorro se ven borrosos).
-- Mejorar EXPLORE, CREATE y LIVE una por una.
+- ~~EXPLORE~~ hecho en V10 (`vExp`/`expWire`: carrusel EN FOCO, «¿Qué te apetece hoy?» con `MOODS`, barra de filtros fija con búsqueda, duración `DURS`, colecciones). Siguen CREATE y LIVE.
 - Ideas para la entrada: túnel de luz al pulsar ENTER, haz con el color de cada universo, sonido ambiente.
 
 ## Cómo probar

@@ -23,7 +23,9 @@ Plataforma de arte interactivo jugable: juegos creados con IA, organizados en un
 
 ## Pendiente
 - ~~Portadas Higgsfield~~ hechas en V10: 14 juegos con portada (1920×1080). Faltan `ultima-senal` y `faro` (se dibujan en canvas).
-- ~~EXPLORE~~ hecho en V10 (`vExp`/`expWire`: carrusel EN FOCO, «¿Qué te apetece hoy?» con `MOODS`, barra de filtros fija con búsqueda, duración `DURS`, colecciones). Siguen CREATE y LIVE.
+- ~~EXPLORE~~ hecho en V10 (`vExp`/`expWire`: carrusel EN FOCO, «¿Qué te apetece hoy?» con `MOODS`, barra de filtros fija con búsqueda, duración `DURS`, colecciones).
+- ~~CREATE y LIVE~~ hechos en V11. CREATE (`vEd`/`edWire`): prompt «Generar mundo» que `aiParse` traduce a parámetros (simulado, sin API), pasos Idea → Mundo → Publicar, pestañas Mundo/Luz/Forma, captura, pantalla completa, publicar con universo y remix. LIVE (`vLive`/`liveWire`): reacciones flotantes, capítulos `LCH` con tiempo en emisión, mensaje fijado `LPIN`, filtros por tipo, agenda `NEXT` con «Recordarme» (`S.rem`) y bloque «Emite tu proceso».
+- Siguiente idea: conectar «Generar mundo» a una IA real (Claude) cuando haya backend.
 - Ideas para la entrada: túnel de luz al pulsar ENTER, haz con el color de cada universo, sonido ambiente.
 
 ## Cómo probar
